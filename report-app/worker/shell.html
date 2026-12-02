@@ -24,5 +24,7 @@ $('changePw').onclick=()=>{$('pwForm').reset();$('pwError').textContent='';$('pw
 $('pwForm').onsubmit=async e=>{e.preventDefault();if($('nextPw').value!==$('confirmPw').value){$('pwError').textContent='새 비밀번호 확인이 일치하지 않습니다.';return;}$('pwSubmit').disabled=true;try{await api('/api/password',{method:'POST',body:JSON.stringify({current:$('currentPw').value,next:$('nextPw').value})});$('pwDialog').close();alert('비밀번호를 변경했습니다.');}catch(e){$('pwError').textContent=e.message;}finally{$('pwSubmit').disabled=false;}};
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==$('frame').contentWindow||e.data?.id!==active)return;if(e.data.type==='contract-status'){dirty=e.data.dirty;status(e.data.message,e.data.error);}});
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
-load().catch(()=>{});
+window.addEventListener('pageshow', event => {
+  if (event.persisted) location.reload();
+});
 </script></body></html>
