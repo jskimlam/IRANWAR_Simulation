@@ -1,36 +1,20 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102747"><title>SM 계약 보고서</title><style>
-:root{font-family:Arial,'Noto Sans KR',sans-serif;color:#14243c;background:#f3f6fb;font-size:16px}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;border:1px solid #cad4e2;border-radius:9px;background:white;color:#182f50;padding:11px 16px;font-weight:650}button:hover{background:#e9eff9}button:disabled{opacity:.5;cursor:wait}.primary{background:#143867;color:white;border-color:#143867}.primary:hover{background:#21518b}input{width:100%;padding:14px;margin:9px 0 16px;border:1px solid #bccadd;border-radius:8px;font-size:16px}label{font-size:15px;color:#3b4e69}.login{min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top left,#dce7f7,transparent 65%),#f3f6fb}.loginbox{background:white;border:1px solid #dde4ef;border-radius:20px;max-width:450px;width:100%;padding:40px;box-shadow:0 18px 55px #17345912}.brand{font-size:14px;letter-spacing:2px;font-weight:750;color:#386292}.redline{width:40px;height:4px;background:#cf264a;margin:20px 0}.login h1{font-size:30px;letter-spacing:-1px;margin:12px 0}.muted{color:#61728b;line-height:1.7}.error{color:#ae1c38;line-height:1.5;font-size:15px}.login button{width:100%}header{background:#102747;color:white;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}header .brand{color:#b6cbea}header strong{font-size:21px}header nav{display:flex;gap:8px}header button{background:#ffffff0d;color:white;border-color:#ffffff35;font-size:14px}.home{max-width:1180px;margin:auto;padding:48px 28px}.home h1{font-size:34px;letter-spacing:-1px;margin:10px 0}.intro{margin-bottom:30px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:white;border:1px solid #dce4f0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.card .accent{height:5px;background:var(--color)}.cardmain{padding:26px;flex:1}.tag{color:var(--color);font-size:14px;font-weight:700}.card h2{font-size:23px;line-height:1.4;margin:15px 0 10px}.card p{font-size:15px;line-height:1.7;color:#64728a}.card footer{border-top:1px solid #edf0f5;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;gap:8px}.date{font-size:13px;color:#69798f}.note{background:#e7edf6;border-radius:10px;padding:18px 22px;margin-top:26px;font-size:15px;line-height:1.8;color:#435b7a}#work{height:calc(100dvh - 78px);display:flex;flex-direction:column}.toolbar{padding:12px 18px;background:white;border-bottom:1px solid #d6dfec;display:flex;align-items:center;gap:9px;flex-wrap:wrap}.toolbar select{font:inherit;padding:11px;border:1px solid #cad4e2;border-radius:8px;max-width:240px}.status{font-size:14px;color:#586d87;flex:1;min-width:180px}iframe{border:0;width:100%;flex:1;background:white;min-height:0}.hidden{display:none!important}dialog{border:1px solid #dce3ec;border-radius:16px;padding:30px;max-width:440px;width:calc(100% - 32px)}dialog::backdrop{background:#10274788}.actions{display:flex;gap:8px;justify-content:flex-end}#copyBox{font-size:14px}#reportHeader{font-size:14px;font-weight:500;color:#c5d4e7}@media(max-width:800px){.grid{grid-template-columns:1fr}.home{padding:28px 18px}.home h1{font-size:28px}header{padding:14px 16px;flex-wrap:wrap;gap:10px}header strong{font-size:18px}header .brand{font-size:12px}.loginbox{padding:28px}.toolbar{gap:6px;padding:8px}.toolbar button{font-size:14px;padding:9px 10px}.toolbar select{max-width:200px;font-size:14px}.status{width:100%;flex-basis:100%;order:2}#work{height:calc(100dvh - 90px)}}
-
-a.primary{display:inline-block;border-radius:9px;padding:11px 16px;font-weight:650;text-decoration:none}
-.card footer{justify-content:flex-end}header nav a{color:white;padding:8px}
-</style></head>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SM 계약 보고서</title>
+  <script>
+    const login = new URL("https://sm-contract-report-jskimlam.zard770.chatgpt.site/");
+    const report = new URLSearchParams(location.search).get("report");
+    if (["offers", "gap", "supply"].includes(report)) {
+      login.searchParams.set("report", report);
+    }
+    location.replace(login.href);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url=https://sm-contract-report-jskimlam.zard770.chatgpt.site/"></noscript>
+</head>
 <body>
-<header>
-  <div><div class="brand">CONTRACT REPORT</div><strong>SM 계약 보고서</strong></div>
-  <nav><a href="cost-dashboard.html">원가 대시보드</a></nav>
-</header>
-<main class="home">
-  <div class="intro"><div class="brand">PURCHASING / SM</div>
-    <h1>계약 의사결정을 위한 세 가지 보고서</h1>
-    <p class="muted">수정 후 온라인 저장하면 같은 링크에서 최신 내용을 확인할 수 있습니다.</p>
-  </div>
-  <div class="grid">
-      <article class="card" style="--color:#d62647">
-        <div class="accent"></div>
-        <div class="cardmain"><div class="tag">계약 조건</div><h2>SM 오퍼 비교</h2><p>사내이체 · YNCC · 아사히 · 스미토모 · Tricon</p></div>
-        <footer><a class="primary" aria-label="SM 오퍼 비교 열기" href="https://sm-contract-report-jskimlam.zard770.chatgpt.site/?report=offers">열기</a></footer>
-      </article>
-      <article class="card" style="--color:#2674dc">
-        <div class="accent"></div>
-        <div class="cardmain"><div class="tag">가격 기준</div><h2>China · NEA 갭 분석</h2><p>2022–2026 · Platts vs ICIS</p></div>
-        <footer><a class="primary" aria-label="China · NEA 갭 분석 열기" href="https://sm-contract-report-jskimlam.zard770.chatgpt.site/?report=gap">열기</a></footer>
-      </article>
-      <article class="card" style="--color:#16795d">
-        <div class="accent"></div>
-        <div class="cardmain"><div class="tag">수급 계획</div><h2>2027 SM 수급 시뮬레이션</h2><p>월별 수요 · 공급 · 재고 계획</p></div>
-        <footer><a class="primary" aria-label="2027 SM 수급 시뮬레이션 열기" href="https://sm-contract-report-jskimlam.zard770.chatgpt.site/?report=supply">열기</a></footer>
-      </article>
-  </div>
-  <p class="note">보고서를 열면 로그인 후 표와 차트를 편집하고 온라인에 저장할 수 있습니다.</p>
-</main>
-</body></html>
+  <a href="https://sm-contract-report-jskimlam.zard770.chatgpt.site/">SM 계약 보고서 로그인</a>
+</body>
+</html>
