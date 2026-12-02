@@ -5,7 +5,10 @@
 <section id="app" hidden>
 <header><div><div class="brand">CONTRACT REPORT</div><strong>SM 계약 보고서</strong></div><button id="lock">잠금</button></header>
 <main id="home" class="home"><div class="intro"><div class="brand">PURCHASING / SM</div><h1>계약 의사결정을 위한 세 가지 보고서</h1></div><div id="cards" class="grid"></div>
-<p class="note">최초 한 번 각 보고서의 HTML 파일을 선택하세요. 수정본은 이 브라우저에 저장됩니다. 다른 기기로 옮길 때는 HTML 백업을 사용하세요.</p></main>
-<section id="workarea" hidden><div class="toolbar"><button id="back">목록</button><strong id="title"></strong><button id="persist" class="primary">이 기기에 저장</button><button id="backup">HTML 백업</button><span id="message" role="status"></span></div><iframe id="viewer" sandbox="allow-scripts allow-downloads allow-modals" title="보고서 본문"></iframe></section>
-<input hidden type="file" id="file" accept=".html,.htm,text/html"><p id="error" role="alert"></p>
+<p class="note">보고서를 열면 GitHub에 저장된 최신본을 불러옵니다. 수정 후 ‘GitHub에 저장’을 누르면 같은 링크에 반영됩니다.</p></main>
+<section id="workarea" hidden><div class="toolbar"><button id="back">목록</button><strong id="title"></strong><button id="persist" class="primary">GitHub에 저장</button><button id="backup">HTML 백업</button><span id="message" role="status"></span></div><iframe id="viewer" sandbox="allow-scripts allow-downloads allow-modals" title="보고서 본문"></iframe></section>
+<dialog id="auth"><form id="authForm"><h2>GitHub 저장 권한</h2>
+<label for="token">contract_report 쓰기 토큰</label><input id="token" type="password" autocomplete="off" required>
+<p>이 저장소의 Contents 쓰기 권한이 필요합니다. 토큰은 탭을 닫거나 잠그면 지워집니다.</p>
+<div class="actions"><button type="button" id="cancel">취소</button><button class="primary">저장</button></div></form></dialog><p id="error" role="alert"></p>
 </section><script src="reports/local.js"></script></body></html>
