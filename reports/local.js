@@ -46,22 +46,26 @@ for (const [id, [title, tag, color]] of Object.entries(reports)) {
 async function openReport(id) {
   const request=++opening;
   $('error').textContent='최신 보고서를 불러오는 중…';
-  // Load a specific Git blob so the content and optimistic-lock SHA always match.
-  const info=await fetch(contents(id)+'?ref=main',{cache:'no-store',headers:headers()});
-  if(!info.ok)throw Error('GitHub에서 최신 보고서를 열지 못했습니다 ('+info.status+').');
-  const file=await info.json();
-  let html;
-  if(file.encoding==='base64' && file.content) {
-    html=new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0)));
-  } else {
-    const blob=await fetch(api+'/git/blobs/'+file.sha,{headers:headers({Accept:'application/vnd.github.raw+json'})});
-    if(!blob.ok)throw Error('보고서 본문을 읽지 못했습니다.');
-    html=await blob.text();
+  let response;
+  try {
+    response = await fetch('reports/' + id + '/report.html', {cache: 'no-store'});
+  } catch {
+    throw Error('보고서를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.');
   }
+  if (!response.ok) throw Error('보고서를 열지 못했습니다 (' + response.status + ').');
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  // Use the Git blob ID of the exact bytes shown to prevent overwriting newer edits.
+  const prefix = encoder.encode('blob ' + bytes.length + '\0');
+  const blob = new Uint8Array(prefix.length + bytes.length);
+  blob.set(prefix);
+  blob.set(bytes, prefix.length);
+  const digest = await crypto.subtle.digest('SHA-1', blob);
+  const version = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+  const html = new TextDecoder().decode(bytes);
   const doc=new DOMParser().parseFromString(html,'text/html');
   if(!doc.getElementById(marker(id)))throw Error('보고서 저장 형식을 확인하세요.');
   if(request!==opening)return;
-  active=id; source=html; sha=file.sha;
+  active=id; source=html; sha=version;
   $('title').textContent=reports[id][0]; $('error').textContent=''; status('');
   $('home').hidden=true; $('workarea').hidden=false;
   const script=doc.createElement('script');
